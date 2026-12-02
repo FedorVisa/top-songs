@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LED · 5 × 7 dot-matrix</title>
+<style>
+:root{color-scheme:dark;--surface:#14181b;--line:#303638;--text:#eeeee8;--muted:#9caaa9;--amber:#f5bb65}
+*{box-sizing:border-box}body{margin:0;background:#0c1012;color:var(--text);font:15px/1.5 system-ui,sans-serif}main{max-width:1080px;padding:40px 24px 50px;margin:auto}h1{font-size:clamp(34px,6vw,60px);letter-spacing:-.065em;margin:0;line-height:1.05}h2{font-size:16px;margin:0 0 16px}.eyebrow{font:12px ui-monospace,monospace;letter-spacing:.16em;color:var(--amber);margin:0 0 10px}.description{color:var(--muted);margin:12px 0 24px}label{color:#ccd2cf;font-size:13px;display:grid;gap:8px}input,button,select,textarea{font:inherit;color:inherit}input[type=text],select{min-width:0;width:100%;background:#181d20;border:1px solid var(--line);border-radius:5px;padding:10px 12px;outline:none}input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}input[type=range]{accent-color:var(--amber);width:100%}input[type=color]{width:100%;min-height:38px;border:1px solid var(--line);background:transparent;padding:4px;border-radius:5px}.controls{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);padding:18px;border-radius:9px}.wide{grid-column:1/-1}.switch{display:flex;gap:8px;align-items:center}.switch input{accent-color:var(--amber)}.preview{margin:18px 0 22px;min-height:250px;background:radial-gradient(ellipse at 55% 50%,#24303425,#0c1012 80%);border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;padding:25px 20px;overflow:hidden}.led-stage{max-width:100%;width:100%;display:grid;place-items:center}.led-stage svg{display:block;max-width:100%;max-height:450px;height:auto}.buttons{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}button{cursor:pointer;border:1px solid var(--line);border-radius:5px;background:#1d2427;padding:10px 15px}button:hover{border-color:var(--amber)}button.primary{background:var(--amber);color:#1e1913;border-color:var(--amber);font-weight:650}.glyphs{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:8px}.glyph{background:#13181b;border:1px solid #272d30;border-radius:5px;display:grid;justify-items:center;gap:10px;padding:14px 8px 8px;min-height:82px}.glyph .label{color:#9ba1a3;font:12px ui-monospace,monospace}.glyph svg{width:auto;height:40px}section{margin-top:34px}.note{font:12px ui-monospace,monospace;color:var(--muted);margin:12px 0 0}pre{overflow:auto;white-space:pre;background:#13171a;padding:17px;border:1px solid var(--line);border-radius:7px;font:13px/1.5 ui-monospace,monospace;color:#c4d4cb}.toast{color:var(--amber);min-height:22px;margin-top:8px;text-align:right;font-size:13px}.led-marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 91%,transparent);width:100%;display:block}.led-marquee-track{display:flex;width:max-content;gap:0;will-change:transform;animation:led-slide var(--led-duration,20s) linear infinite}.led-marquee-group{display:flex;align-items:center;flex:none;gap:35px;padding-right:35px}.led-marquee-group svg{max-width:none;height:65px;width:auto;flex:none}.led-marquee:hover .led-marquee-track{animation-play-state:paused}@keyframes led-slide{to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.led-marquee-track{animation:none}}
+@media(max-width:700px){main{padding:24px 14px 30px}.controls{grid-template-columns:1fr 1fr;gap:12px}.preview{padding:18px 10px}.glyphs{grid-template-columns:repeat(auto-fit,minmax(60px,1fr))}button{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">MY TOP 100 / TYPOGRAPHY</p>
+  <h1>LED dot-matrix<span style="color:var(--amber)">.</span></h1>
+  <p class="description">Точечный шрифт 5 × 7. Круглые диоды, прозрачный фон, мягкое свечение.</p>
+  <div class="controls">
+    <label class="wide">Текст <input id="text" type="text" maxlength="120" value="THE STROKES — ODE TO THE METS"></label>
+    <label>Ориентация <select id="orientation"><option value="horizontal">Горизонтально</option><option value="rotated">Поворот на 90°</option><option value="stacked">Буквы вертикально</option></select></label>
+    <label>Цвет <input id="color" type="color" value="#f5bb65"></label>
+    <label>Диаметр точек <input id="radius" type="range" min=".16" max=".48" step=".01" value=".35"></label>
+    <label>Свечение <input id="glow" type="range" min="0" max="2" step=".05" value=".3"></label>
+    <label class="switch"><input id="unlit" type="checkbox" checked> Неактивные диоды</label>
+    <label class="switch"><input id="marquee" type="checkbox"> Бегущая строка</label>
+    <label>Шаг букв <input id="spacing" type="range" min="0" max="5" step=".25" value="1"></label>
+    <label>Скорость <input id="speed" type="range" min="15" max="120" step="5" value="45"></label>
+  </div>
+  <div class="preview"><div class="led-stage" id="preview"></div></div>
+  <div class="buttons"><button id="copy">Копировать SVG</button><button class="primary" id="download">Скачать SVG</button></div>
+  <div class="toast" id="toast" role="status"></div>
+  <section><h2>Латиница · A–Z</h2><div class="glyphs" id="latin"></div></section>
+  <section><h2>Кириллица · А–Я</h2><div class="glyphs" id="cyrillic"></div></section>
+  <section><h2>Цифры и знаки</h2><div class="glyphs" id="symbols"></div></section>
+  <section><h2>Подключение к My Top 100</h2>
+    <p class="description">В исходнике этого HTML есть отдельная функция <code>renderLED</code>. Перенеси её вместе с объектом <code>LED_FONT</code> в свой JavaScript. SVG сохраняет прозрачный фон, поэтому легко накладывается на ASCII-обложку.</p>
+<pre>const svg = renderLED('ODE TO THE METS', {
+  color: '#f5bb65',
+  radius: 0.35,
+  spacing: 1,
+  glow: 0.3,
+  unlit: true,
+  orientation: 'horizontal'
+});
+document.getElementById('song-title').innerHTML = svg;</pre>
+    <p class="note">5 столбцов × 7 строк · 1 = горящий диод · 0 = выключенный.</p>
+  </section>
+</main>
+<script>
+/* Reusable LED template; no libraries or external font files. */
+const LED_FONT = Object.freeze({
+ A:'01110/10001/10001/11111/10001/10001/10001',B:'11110/10001/10001/11110/10001/10001/11110',
+ C:'01111/10000/10000/10000/10000/10000/01111',D:'11110/10001/10001/10001/10001/10001/11110',
+ E:'11111/10000/10000/11110/10000/10000/11111',F:'11111/10000/10000/11110/10000/10000/10000',
+ G:'01110/10001/10000/10111/10001/10001/01111',H:'10001/10001/10001/11111/10001/10001/10001',
+ I:'11111/00100/00100/00100/00100/00100/11111',J:'00111/00010/00010/00010/10010/10010/01100',
+ K:'10001/10010/10100/11000/10100/10010/10001',L:'10000/10000/10000/10000/10000/10000/11111',
+ M:'10001/11011/10101/10101/10001/10001/10001',N:'10001/11001/10101/10011/10001/10001/10001',
+ O:'01110/10001/10001/10001/10001/10001/01110',P:'11110/10001/10001/11110/10000/10000/10000',
+ Q:'01110/10001/10001/10001/10101/10010/01101',R:'11110/10001/10001/11110/10100/10010/10001',
+ S:'01111/10000/10000/01110/00001/00001/11110',T:'11111/00100/00100/00100/00100/00100/00100',
+ U:'10001/10001/10001/10001/10001/10001/01110',V:'10001/10001/10001/10001/10001/01010/00100',
+ W:'10001/10001/10001/10101/10101/11011/10001',X:'10001/10001/01010/00100/01010/10001/10001',
+ Y:'10001/10001/01010/00100/00100/00100/00100',Z:'11111/00001/00010/00100/01000/10000/11111',
+ 'А':'01110/10001/10001/11111/10001/10001/10001','Б':'11111/10000/10000/11110/10001/10001/11110',
+ 'В':'11110/10001/10001/11110/10001/10001/11110','Г':'11111/10000/10000/10000/10000/10000/10000',
+ 'Д':'00110/01010/01010/01010/01010/11111/10001','Е':'11111/10000/10000/11110/10000/10000/11111',
+ 'Ё':'01010/00000/11111/10000/11110/10000/11111','Ж':'10101/10101/01110/00100/01110/10101/10101',
+ 'З':'01110/10001/00001/00110/00001/10001/01110','И':'10001/10011/10101/10101/11001/10001/10001',
+ 'Й':'01010/00100/10001/10011/10101/11001/10001','К':'10001/10010/10100/11000/10100/10010/10001',
+ 'Л':'00111/01001/01001/01001/01001/01001/10001','М':'10001/11011/10101/10101/10001/10001/10001',
+ 'Н':'10001/10001/10001/11111/10001/10001/10001','О':'01110/10001/10001/10001/10001/10001/01110',
+ 'П':'11111/10001/10001/10001/10001/10001/10001','Р':'11110/10001/10001/11110/10000/10000/10000',
+ 'С':'01111/10000/10000/10000/10000/10000/01111','Т':'11111/00100/00100/00100/00100/00100/00100',
+ 'У':'10001/10001/10001/01111/00001/00001/01110','Ф':'00100/01110/10101/10101/10101/01110/00100',
+ 'Х':'10001/10001/01010/00100/01010/10001/10001','Ц':'10010/10010/10010/10010/10010/11111/00001',
+ 'Ч':'10001/10001/10001/01111/00001/00001/00001','Ш':'10101/10101/10101/10101/10101/10101/11111',
+ 'Щ':'10101/10101/10101/10101/10101/11111/00001','Ъ':'11000/01000/01000/01110/01001/01001/01110',
+ 'Ы':'10001/10001/10001/11101/10101/10101/11101','Ь':'10000/10000/10000/11110/10001/10001/11110',
+ 'Э':'01110/10001/00001/01111/00001/10001/01110','Ю':'10010/10101/10101/11101/10101/10101/10010',
+ 'Я':'01111/10001/10001/01111/00101/01001/10001',
+ '0':'01110/10001/10011/10101/11001/10001/01110','1':'00100/01100/00100/00100/00100/00100/01110',
+ '2':'01110/10001/00001/00010/00100/01000/11111','3':'11110/00001/00001/01110/00001/00001/11110',
+ '4':'00010/00110/01010/10010/11111/00010/00010','5':'11111/10000/10000/11110/00001/00001/11110',
+ '6':'01110/10000/10000/11110/10001/10001/01110','7':'11111/00001/00010/00100/01000/01000/01000',
+ '8':'01110/10001/10001/01110/10001/10001/01110','9':'01110/10001/10001/01111/00001/00001/01110',
+ ' ':'00000/00000/00000/00000/00000/00000/00000','-':'00000/00000/00000/11111/00000/00000/00000',
+ '.':'00000/00000/00000/00000/00000/00110/00110',',':'00000/00000/00000/00000/00110/00110/00100',
+ ':':'00000/00110/00110/00000/00110/00110/00000',';':'00000/00110/00110/00000/00110/00110/00100',
+ "'":'00100/00100/01000/00000/00000/00000/00000','"':'01010/01010/10100/00000/00000/00000/00000',
+ '&':'01100/10010/10100/01000/10101/10010/01101','?':'01110/10001/00001/00010/00100/00000/00100',
+ '!':'00100/00100/00100/00100/00100/00000/00100','/':'00001/00010/00010/00100/01000/01000/10000',
+ '(':'00010/00100/01000/01000/01000/00100/00010',')':'01000/00100/00010/00010/00010/00100/01000',
+ '+':'00000/00100/00100/11111/00100/00100/00000','◆':'00000/00100/01110/11111/01110/00100/00000',
+ '$':'00100/01111/10100/01110/00101/11110/00100','#':'01010/01010/11111/01010/11111/01010/01010',
+ '*':'00000/10101/01110/11111/01110/10101/00000','=':'00000/00000/11111/00000/11111/00000/00000'
+});
+
+function renderLED(text, options = {}) {
+  const { color = '#f5bb65', radius = .35, spacing = 1, glow = .3,
+    unlit = true, orientation = 'horizontal' } = options;
+  const hue = /^#[0-9a-f]{6}$/i.test(color) ? color : '#f5bb65';
+  const clamp = (v,min,max,fallback) => Number.isFinite(Number(v)) ? Math.min(max,Math.max(min,Number(v))) : fallback;
+  const r=clamp(radius,.1,.49,.35), gap=clamp(spacing,0,5,1), halo=clamp(glow,0,2,.3);
+  const str=String(text).toUpperCase().replace(/[—–−]/g,'-').replace(/[’‘]/g,"'").replace(/[“”]/g,'"');
+  const chars=Array.from(str || ' ').map(ch => LED_FONT[ch] ? ch : ch.normalize('NFD').replace(/[\u0300-\u036f]/g,''));
+  const stacked=orientation==='stacked', rotated=orientation==='rotated';
+  const w=stacked?5:chars.length*(5+gap)-gap, h=stacked?chars.length*(7+gap)-gap:7;
+  const width=rotated?h:w,height=rotated?w:h;
+  let lit='',dark='';
+  for(let i=0;i<chars.length;i++){
+    const matrix=(LED_FONT[chars[i]]||LED_FONT['?']).split('/');
+    for(let y=0;y<7;y++)for(let x=0;x<5;x++){
+      const cx=(stacked?0:i*(5+gap))+x+.5, cy=(stacked?i*(7+gap):0)+y+.5;
+      const circle='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'"/>';
+      if(matrix[y][x]==='1')lit+=circle;else if(unlit)dark+=circle;
+    }
+  }
+  const label=String(text).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[ch]));
+  const transform=rotated?' transform="translate(0 '+w+') rotate(-90)"':'';
+  const svgStyle=halo>0?' style="filter:drop-shadow(0 0 '+halo+'px '+hue+'88)"':'';
+  return '<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="'+label+'" width="'+width*10+'" height="'+height*10+'" viewBox="0 0 '+width+' '+height+'" overflow="visible"><g'+transform+'><g fill="'+hue+'" opacity=".10">'+dark+'</g><g fill="'+hue+'"'+svgStyle+'>'+lit+'</g></g></svg>';
+}
+/* End of reusable renderer. */
+
+const $=id=>document.getElementById(id);
+function opts(){return{color:$('color').value,radius:Number($('radius').value),spacing:Number($('spacing').value),glow:Number($('glow').value),unlit:$('unlit').checked,orientation:$('orientation').value}}
+function refresh(){
+  const conf=opts(),value=$('text').value,stage=$('preview');
+  const scroll=$('marquee').checked&&conf.orientation==='horizontal';
+  if(scroll){
+    stage.innerHTML='<div class="led-marquee"><div class="led-marquee-track"><div class="led-marquee-group"></div></div></div>';
+    const track=stage.querySelector('.led-marquee-track'),g=track.firstElementChild;
+    const unit=()=>{g.insertAdjacentHTML('beforeend',renderLED(value,conf)+renderLED('◆',{...conf,unlit:false}));};
+    unit();
+    const first=g.getBoundingClientRect().width;
+    for(let i=1;i<Math.min(35,Math.max(2,Math.ceil((stage.clientWidth+60)/Math.max(first,1))));i++)unit();
+    const copy=g.cloneNode(true);copy.setAttribute('aria-hidden','true');track.append(copy);
+    track.style.setProperty('--led-duration',g.getBoundingClientRect().width/Number($('speed').value)+'s');
+  }else stage.innerHTML=renderLED(value,conf);
+  $('marquee').disabled=conf.orientation!=='horizontal';
+  for(const cell of document.querySelectorAll('.glyph')){
+    const svg=cell.querySelector('svg');if(svg)svg.remove();
+    cell.insertAdjacentHTML('afterbegin',renderLED(cell.dataset.char,{...conf,orientation:'horizontal'}));
+  }
+}
+function addGlyphs(container,chars){for(const char of chars){const item=document.createElement('div');item.className='glyph';item.dataset.char=char;const label=document.createElement('span');label.className='label';label.textContent=char;item.append(label);$(container).append(item)}}
+addGlyphs('latin','ABCDEFGHIJKLMNOPQRSTUVWXYZ');
+addGlyphs('cyrillic','АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ');
+addGlyphs('symbols','0123456789.,:;!?-+/()&$#◆');
+for(const id of ['text','orientation','color','radius','glow','spacing','unlit','marquee','speed'])$(id).addEventListener('input',refresh);
+$('download').onclick=()=>{const blob=new Blob([renderLED($('text').value,opts())],{type:'image/svg+xml;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='led-lettering.svg';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(renderLED($('text').value,opts()));$('toast').textContent='SVG скопирован'}catch{$('toast').textContent='Скачай SVG — доступ к буферу ограничен'}};
+refresh();
+</script>
+</body>
+</html>

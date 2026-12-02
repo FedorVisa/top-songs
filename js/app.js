@@ -1,6 +1,15 @@
+import { initializeAtlas, writeArchiveHash } from './atlas.js';
+import { initializePosterTypography } from './poster-layout.js';
+
+const posterLayout = document.body.dataset.layout === 'poster';
+
 const glyphs = ' .,:;il!|/\\trfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$';
 const asciiStates = new WeakMap();
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const slideTransitionDuration = 480;
+const wheelStepThreshold = 24;
+const wheelGestureGap = 150;
+const swipeThreshold = 36;
 
 const num = n => String(n).padStart(2, '0');
 
@@ -98,13 +107,24 @@ function createSlide(track, position, trackCount) {
     canvas.dataset.ready = 'true';
   };
   image.src = track.cover;
-  art.append(canvas, image);
+  const coverLink = make('a', 'cover-link');
+  const youtubeSearch = new URL('https://www.youtube.com/results');
+  youtubeSearch.searchParams.set('search_query', `${track.artist} ${track.title}`);
+  coverLink.href = track.youtube || youtubeSearch.href;
+  coverLink.target = '_blank';
+  coverLink.rel = 'noopener noreferrer';
+  coverLink.setAttribute('aria-label', `Open ${track.artist} — ${track.title} on YouTube (new tab)`);
+  image.draggable = false;
+  coverLink.append(image);
+  art.append(canvas, coverLink);
 
   const content = make('div', 'content');
   const rank = make('p', 'rank', `Track ${num(position)} / ${num(trackCount)}`);
-  const compact = track.title.length > 10 && track.lines.length === 1;
-  const heading = make('h1', compact ? 'title compact' : 'title');
+  const heading = make('h1', 'title');
+  heading.classList.toggle('compact', track.title.length > 10 && track.lines.length === 1);
+  heading.classList.toggle('long', track.lines.length >= 4);
   for (const line of track.lines) heading.append(make('span', '', line));
+  if (posterLayout) heading.textContent = track.title;
 
   const artist = make('p', 'artist', track.artist);
   const album = make('div', 'album');
@@ -114,43 +134,36 @@ function createSlide(track, position, trackCount) {
 
   content.append(rank, heading, artist, album);
   section.append(art, content);
+  if (posterLayout) {
+    const wordmark = make('div', 'poster-wordmark', track.title);
+    wordmark.setAttribute('aria-hidden', 'true');
+    section.prepend(canvas, wordmark);
+  }
   return section;
 }
 
 function initializeDeck(tracks) {
   const deck = document.getElementById('deck');
-  const nav = document.getElementById('dotnav');
+  const gallery = document.getElementById('gallery-view');
   const current = document.getElementById('current');
-  const progress = document.getElementById('progress');
-  const prev = document.getElementById('prev');
-  const next = document.getElementById('next');
 
   document.getElementById('total').textContent = num(tracks.length);
   document.getElementById('edition').textContent = `${num(tracks.length)} records / vol. 01`;
-  nav.classList.toggle('dense', tracks.length > 15);
 
   let index = 0;
   let animatedCanvas = null;
   let animationFrame = 0;
+  let transitionFrame = 0;
+  let galleryOpen = false;
 
-  const sections = [];
-  const dots = [];
-  tracks.forEach((track, i) => {
-    const position = i + 1;
-    const section = createSlide(track, position, tracks.length);
+  const sections = tracks.map((track, i) => {
+    const section = createSlide(track, i + 1, tracks.length);
     deck.append(section);
-    sections.push(section);
-
-    const dot = make('button', 'dot');
-    dot.type = 'button';
-    dot.setAttribute('aria-label', `${position}. ${track.title} — ${track.artist}`);
-    dot.append(make('span', 'dot-label', `${num(position)} · ${track.title}`));
-    dot.addEventListener('click', () => go(i));
-    nav.append(dot);
-    dots.push(dot);
+    return section;
   });
 
   function animateGlyphs() {
+    if (!galleryOpen) return;
     if (document.hidden || reducedMotion.matches) {
       restoreGlyphs(animatedCanvas);
       return;
@@ -165,12 +178,13 @@ function initializeDeck(tracks) {
     }
     restoreGlyphs(canvas);
 
-    const touched = new Set();
-    const count = Math.min(150, Math.ceil(state.cells.length * .018));
+    const { cells } = state;
+    const count = Math.min(45, cells.length);
     for (let i = 0; i < count; i++) {
-      const cell = state.cells[Math.floor(Math.random() * state.cells.length)];
-      if (touched.has(cell)) continue;
-      touched.add(cell);
+      const randomIndex = i + Math.floor(Math.random() * (cells.length - i));
+      const cell = cells[randomIndex];
+      cells[randomIndex] = cells[i];
+      cells[i] = cell;
 
       const delta = Math.random() < .5 ? -1 : 1;
       let glyph = Math.max(1, Math.min(glyphs.length - 1, cell.glyph + delta * (1 + Math.floor(Math.random() * 4))));
@@ -181,46 +195,63 @@ function initializeDeck(tracks) {
     canvas.dataset.frame = String(++animationFrame);
   }
 
-  function activate(i) {
+  function activate(i, updateHash = true) {
     if (i < 0 || i >= tracks.length) return;
     index = i;
     sections.forEach((section, j) => section.classList.toggle('active', i === j));
-    dots.forEach((dot, j) => {
-      dot.classList.toggle('active', i === j);
-      if (i === j) dot.setAttribute('aria-current', 'true');
-      else dot.removeAttribute('aria-current');
-    });
     current.textContent = num(i + 1);
-    progress.style.width = `${(i + 1) / tracks.length * 100}%`;
     document.documentElement.style.setProperty('--accent', tracks[i].accent);
-    prev.disabled = i === 0;
-    next.disabled = i === tracks.length - 1;
-    try {
-      history.replaceState(null, '', `#${tracks[i].id}`);
-    } catch {
-      // Keep navigation usable when history is unavailable.
-    }
+    if (updateHash) writeArchiveHash(`#${tracks[i].id}`);
   }
 
-  function go(i, instant = false) {
+  function go(i, instant = false, updateHash = true) {
     i = Math.max(0, Math.min(tracks.length - 1, i));
-    deck.scrollTo({
-      top: sections[i].offsetTop,
-      behavior: instant || reducedMotion.matches ? 'instant' : 'smooth',
-    });
-    if (instant) activate(i);
+    const to = sections[i].offsetTop;
+    if (instant || reducedMotion.matches) {
+      cancelAnimationFrame(transitionFrame);
+      transitionFrame = 0;
+      deck.classList.remove('transitioning');
+      deck.scrollTo({ top: to, behavior: 'instant' });
+      activate(i, updateHash);
+      return;
+    }
+    if (transitionFrame) return;
+
+    const from = deck.scrollTop;
+    if (from === to) return;
+    const startTime = performance.now();
+    deck.classList.add('transitioning');
+
+    function advance(now) {
+      const elapsed = Math.max(0, now - startTime);
+      const progress = reducedMotion.matches ? 1 : Math.min(1, elapsed / slideTransitionDuration);
+      const eased = progress * progress * (3 - 2 * progress);
+      deck.scrollTo({ top: from + (to - from) * eased, behavior: 'instant' });
+      if (progress >= .5 && i !== index) activate(i, updateHash);
+
+      if (progress < 1) {
+        transitionFrame = requestAnimationFrame(advance);
+      } else {
+        transitionFrame = 0;
+        deck.classList.remove('transitioning');
+      }
+    }
+
+    transitionFrame = requestAnimationFrame(advance);
   }
 
   let pending = false;
   deck.addEventListener('scroll', () => {
-    if (pending) return;
+    if (!galleryOpen || pending || transitionFrame) return;
     pending = true;
     requestAnimationFrame(() => {
       pending = false;
+      if (!galleryOpen || transitionFrame) return;
+      const scrollTop = deck.scrollTop;
       let nearest = 0;
       let bestDistance = Infinity;
       sections.forEach((section, i) => {
-        const distance = Math.abs(section.offsetTop - deck.scrollTop);
+        const distance = Math.abs(section.offsetTop - scrollTop);
         if (distance < bestDistance) {
           nearest = i;
           bestDistance = distance;
@@ -230,14 +261,46 @@ function initializeDeck(tracks) {
     });
   }, { passive: true });
 
-  prev.addEventListener('click', () => go(index - 1));
-  next.addEventListener('click', () => go(index + 1));
-  document.getElementById('home').addEventListener('click', event => {
+  let wheelDelta = 0;
+  let lastWheelTime = -Infinity;
+  let wheelStepTaken = false;
+  deck.addEventListener('wheel', event => {
+    if (!deck.classList.contains('step-scroll') || !event.cancelable || event.ctrlKey || event.shiftKey) return;
+    const isPixelDelta = event.deltaMode === WheelEvent.DOM_DELTA_PIXEL;
+    if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
     event.preventDefault();
-    go(0);
+
+    if (event.timeStamp - lastWheelTime > wheelGestureGap) {
+      wheelDelta = 0;
+      wheelStepTaken = false;
+    }
+    lastWheelTime = event.timeStamp;
+    if (wheelStepTaken || transitionFrame) return;
+
+    wheelDelta += isPixelDelta ? event.deltaY : Math.sign(event.deltaY) * wheelStepThreshold;
+    if (Math.abs(wheelDelta) < wheelStepThreshold) return;
+    wheelStepTaken = true;
+    go(index + Math.sign(wheelDelta));
+  }, { passive: false });
+
+  let touchStart = null;
+  deck.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch' || !deck.classList.contains('step-scroll')) return;
+    touchStart = event.isPrimary ? { x: event.clientX, y: event.clientY } : null;
   });
+  deck.addEventListener('pointerup', event => {
+    if (event.pointerType !== 'touch' || !event.isPrimary || !touchStart) return;
+    const dx = event.clientX - touchStart.x;
+    const dy = touchStart.y - event.clientY;
+    touchStart = null;
+    if (Math.abs(dy) >= swipeThreshold && Math.abs(dy) > Math.abs(dx)) go(index + Math.sign(dy));
+  });
+  deck.addEventListener('pointercancel', event => {
+    if (event.pointerType === 'touch') touchStart = null;
+  });
+
   document.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (!galleryOpen || gallery.inert || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     let target;
     if (['ArrowDown', 'PageDown'].includes(event.key)) target = index + 1;
     else if (['ArrowUp', 'PageUp'].includes(event.key)) target = index - 1;
@@ -245,25 +308,67 @@ function initializeDeck(tracks) {
     else if (event.key === 'End') target = tracks.length - 1;
     else return;
     event.preventDefault();
-    go(target);
+    go(target, event.key === 'Home' || event.key === 'End');
   });
 
-  const start = tracks.findIndex(track => `#${track.id}` === location.hash);
-  activate(Math.max(0, start));
-  if (start > 0) requestAnimationFrame(() => go(start, true));
-  window.addEventListener('resize', () => go(index, true));
-  setInterval(animateGlyphs, 147);
+  function alignViewport() {
+    if (!galleryOpen) return;
+    // Preserve scrolling within a slide when it is taller than the viewport.
+    deck.classList.toggle('step-scroll', sections[0].offsetHeight <= deck.clientHeight);
+    go(index, true, false);
+  }
+
+  window.addEventListener('resize', alignViewport);
+  setInterval(animateGlyphs, 250);
+  return {
+    get index() { return index; },
+    async prepare(position) {
+      const image = sections[position].querySelector('.original-cover');
+      image.loading = 'eager';
+      try {
+        await image.decode();
+      } catch {
+        // A failed cover still allows opening the track's text and metadata.
+      }
+    },
+    open(position) {
+      index = position;
+      galleryOpen = true;
+      sections[index].querySelector('.original-cover').loading = 'eager';
+      alignViewport();
+    },
+    close() {
+      if (!galleryOpen) return;
+      galleryOpen = false;
+      cancelAnimationFrame(transitionFrame);
+      transitionFrame = 0;
+      deck.classList.remove('transitioning');
+      wheelDelta = 0;
+      lastWheelTime = -Infinity;
+      wheelStepTaken = false;
+      touchStart = null;
+      restoreGlyphs(animatedCanvas);
+      animatedCanvas = null;
+    },
+  };
 }
 
 async function loadTracks() {
-  const response = await fetch(new URL('../data/tracks.json', import.meta.url));
+  const response = await fetch(new URL('../data/tracks.json', import.meta.url), {
+    cache: 'no-cache',
+  });
   if (!response.ok) throw new Error(`Track data request failed with HTTP ${response.status}`);
   const tracks = await response.json();
   if (!Array.isArray(tracks) || !tracks.length) throw new Error('Track data is empty or invalid');
   return tracks;
 }
 
-loadTracks().then(initializeDeck).catch(error => {
+loadTracks().then(tracks => {
+  if (posterLayout && !location.hash) writeArchiveHash(`#${tracks[0].id}`);
+  const gallery = initializeDeck(tracks);
+  if (posterLayout) initializePosterTypography(document.getElementById('deck'));
+  initializeAtlas(tracks, gallery, reducedMotion);
+}).catch(error => {
   console.error(error);
   document.getElementById('load-error').hidden = false;
 });

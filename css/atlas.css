@@ -1,0 +1,231 @@
+.archive-view {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.archive-view[hidden] {
+  display: none;
+}
+
+.archive-intro {
+  background: #090a0d;
+}
+
+.archive-intro-leaving {
+  z-index: 40;
+}
+
+.archive-intro-content,
+.archive-title {
+  width: 100%;
+  height: 100%;
+}
+
+.archive-title {
+  display: block;
+  padding: 0;
+  background: none;
+}
+
+.archive-title:focus-visible {
+  outline-offset: -5px;
+}
+
+#intro-led-field {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.archive-map-readout {
+  font: 12px/1.5 var(--mono);
+  color: var(--muted);
+}
+
+.archive-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--edge);
+  background: #090a0d;
+}
+
+.archive-error[hidden] {
+  display: none;
+}
+
+.archive-map {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(12px, 2vw, 26px) clamp(12px, 4vw, 64px);
+  background: #0d0e12;
+  overflow-y: auto;
+}
+
+.archive-map-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+}
+
+.archive-map-footer .archive-map-readout {
+  min-width: 0;
+}
+
+.archive-all {
+  flex: none;
+  padding: 12px;
+  background: transparent;
+  color: var(--muted);
+  font: 12px var(--mono);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.archive-all:hover,
+.archive-all:focus-visible {
+  color: var(--paper);
+}
+
+.archive-control {
+  padding: 9px 12px;
+  min-height: 36px;
+  border: 1px solid #ffffff42;
+  border-radius: 4px;
+  background: #16181e;
+  color: var(--paper);
+  font: 12px var(--mono);
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.archive-control:hover {
+  border-color: var(--accent);
+}
+
+.archive-zoom-out {
+  margin-left: auto;
+  pointer-events: auto;
+}
+
+.archive-grid {
+  flex: 1;
+  min-height: 260px;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(3px, .35vw, 6px);
+}
+
+.archive-tile {
+  display: grid;
+  place-items: center;
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+}
+
+.archive-tile {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  border: 0;
+  min-width: 0;
+  padding: 6px;
+  align-content: center;
+  gap: 10px;
+  font: 16px var(--mono);
+  line-height: 1;
+  touch-action: manipulation;
+  color: color-mix(in srgb, var(--tile-color) 60%, #a8acb6);
+  transition: color .25s;
+}
+
+.archive-led {
+  --led-pitch: 3px;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.archive-led-strip {
+  --led-distance: calc(var(--led-columns) * var(--led-pitch));
+  display: block;
+  width: 100%;
+  height: calc(7 * var(--led-pitch));
+  background-repeat: repeat-x;
+  background-size: var(--led-distance) 100%;
+  animation: archive-led-scroll var(--led-duration) linear infinite;
+}
+
+@keyframes archive-led-scroll {
+  from { background-position-x: 0px; }
+  to { background-position-x: calc(0px - var(--led-distance)); }
+}
+
+.archive-tile[aria-current="true"],
+.archive-tile:hover,
+.archive-tile:focus-visible {
+  color: #fff;
+}
+
+.archive-tile:focus-visible::after {
+  content: '';
+  position: absolute;
+  bottom: 8%;
+  width: 3px;
+  height: 3px;
+  background: #fff;
+}
+
+.archive-tile:focus-visible {
+  outline: none;
+}
+
+.archive-map-readout {
+  min-height: 1.5em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.archive-zooming {
+  z-index: 40;
+  will-change: clip-path;
+}
+
+.archive-zooming .slide.active .content {
+  animation: none;
+}
+
+@media (max-width: 800px) {
+  .archive-control {
+    padding-inline: 9px;
+  }
+
+  .archive-tile {
+    padding-inline: 0;
+    font-size: 12px;
+    gap: 8px;
+  }
+
+  .archive-led {
+    --led-pitch: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .archive-tile {
+    transition: none;
+  }
+
+  .archive-led-strip {
+    animation: none;
+  }
+}

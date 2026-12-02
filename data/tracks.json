@@ -1,10 +1,53 @@
 [
   {
-    "id": "strokes",
-    "title": "The Adults Are Talking",
+    "id": "cure",
+    "title": "Boys Don't Cry",
     "lines": [
-      "The Adults",
-      "Are Talking"
+      "Boys Don't Cry"
+    ],
+    "artist": "The Cure",
+    "album": "Boys Don't Cry",
+    "year": 1979,
+    "accent": "#F1D55F",
+    "glow": "#285E77",
+    "bg": "#152329",
+    "cover": "./assets/covers/cure.jpg"
+  },
+  {
+    "id": "graduation",
+    "title": "Homecoming",
+    "lines": [
+      "Homecoming"
+    ],
+    "artist": "Kanye West",
+    "album": "Graduation",
+    "year": 2007,
+    "accent": "#FFC0E0",
+    "glow": "#70466C",
+    "bg": "#21172C",
+    "source": "https://music.apple.com/us/album/homecoming-feat-chris-martin/1442845779?i=1442846735",
+    "cover": "./assets/covers/graduation.jpg"
+  },
+  {
+    "id": "justice",
+    "title": "Valentine",
+    "lines": [
+      "Valentine"
+    ],
+    "artist": "Justice",
+    "album": "† (Cross)",
+    "year": 2007,
+    "accent": "#E4BD6B",
+    "glow": "transparent",
+    "bg": "#1A1712",
+    "cover": "./assets/covers/justice.jpg"
+  },
+  {
+    "id": "strokes",
+    "title": "Ode to the Mets",
+    "lines": [
+      "Ode to",
+      "the Mets"
     ],
     "artist": "The Strokes",
     "album": "The New Abnormal",
@@ -12,7 +55,7 @@
     "accent": "#F6D474",
     "glow": "#3B5A61",
     "bg": "#10191C",
-    "source": "https://music.apple.com/us/album/the-adults-are-talking/1498121188?i=1498121711",
+    "source": "https://music.apple.com/us/song/1498121956",
     "cover": "./assets/covers/strokes.jpg"
   },
   {
@@ -31,20 +74,34 @@
     "cover": "./assets/covers/madvillain.jpg"
   },
   {
-    "id": "plastic",
-    "title": "Plastic Beach",
+    "id": "yeezus",
+    "title": "Bound 2",
     "lines": [
-      "Plastic",
-      "Beach"
+      "Bound 2"
     ],
-    "artist": "Gorillaz",
-    "album": "Plastic Beach",
-    "year": 2010,
-    "accent": "#F8BE96",
-    "glow": "#794334",
-    "bg": "#241717",
-    "source": "https://music.apple.com/us/album/plastic-beach-feat-mick-jones-and-paul-simonon/850569437?i=850569484",
-    "cover": "./assets/covers/plastic.jpg"
+    "artist": "Kanye West",
+    "album": "Yeezus",
+    "year": 2013,
+    "accent": "#F58E80",
+    "glow": "#555B5B",
+    "bg": "#191B1D",
+    "source": "https://www.youtube.com/results?search_query=Kanye+West+Bound+2",
+    "cover": "./assets/covers/yeezus.webp"
+  },
+  {
+    "id": "ram",
+    "title": "Touch",
+    "lines": [
+      "Touch"
+    ],
+    "artist": "Daft Punk feat. Paul Williams",
+    "album": "Random Access Memories",
+    "year": 2013,
+    "accent": "#F3C887",
+    "glow": "#6A4831",
+    "bg": "#1C1714",
+    "source": "https://music.apple.com/us/album/touch/617154241?i=617154364",
+    "cover": "./assets/covers/ram.jpg"
   },
   {
     "id": "discovery",
@@ -63,122 +120,18 @@
     "cover": "./assets/covers/discovery.jpg"
   },
   {
-    "id": "ram",
-    "title": "Touch",
+    "id": "radiohead",
+    "title": "Karma Police",
     "lines": [
-      "Touch"
+      "Karma Police"
     ],
-    "artist": "Daft Punk feat. Paul Williams",
-    "album": "Random Access Memories",
-    "year": 2013,
-    "accent": "#F3C887",
-    "glow": "#6A4831",
-    "bg": "#1C1714",
-    "source": "https://music.apple.com/us/album/touch/617154241?i=617154364",
-    "cover": "./assets/covers/ram.jpg"
-  },
-  {
-    "id": "yeezus",
-    "title": "Bound 2",
-    "lines": [
-      "Bound 2"
-    ],
-    "artist": "Kanye West",
-    "album": "Yeezus",
-    "year": 2013,
-    "accent": "#F58E80",
-    "glow": "#555B5B",
-    "bg": "#191B1D",
-    "source": "https://www.youtube.com/results?search_query=Kanye+West+Bound+2",
-    "cover": "./assets/covers/yeezus.webp"
-  },
-  {
-    "id": "graduation",
-    "title": "Homecoming",
-    "lines": [
-      "Homecoming"
-    ],
-    "artist": "Kanye West",
-    "album": "Graduation",
-    "year": 2007,
-    "accent": "#FFC0E0",
-    "glow": "#70466C",
-    "bg": "#21172C",
-    "source": "https://music.apple.com/us/album/homecoming-feat-chris-martin/1442845779?i=1442846735",
-    "cover": "./assets/covers/graduation.jpg"
-  },
-  {
-    "id": "crimson",
-    "title": "The Court of the Crimson King",
-    "lines": [
-      "The Court of the",
-      "Crimson King"
-    ],
-    "artist": "King Crimson",
-    "album": "In the Court of the Crimson King",
-    "year": 1969,
-    "accent": "#EFB1A8",
-    "glow": "#703939",
-    "bg": "#20181B",
-    "cover": "./assets/covers/crimson.jpg"
-  },
-  {
-    "id": "beatles",
-    "title": "Strawberry Fields Forever",
-    "lines": [
-      "Strawberry Fields",
-      "Forever"
-    ],
-    "artist": "The Beatles",
-    "album": "Magical Mystery Tour",
-    "year": 1967,
-    "accent": "#F7D66F",
-    "glow": "#79602D",
-    "bg": "#211B25",
-    "cover": "./assets/covers/beatles.jpg"
-  },
-  {
-    "id": "elton",
-    "title": "Goodbye Yellow Brick Road",
-    "lines": [
-      "Goodbye Yellow",
-      "Brick Road"
-    ],
-    "artist": "Elton John",
-    "album": "Goodbye Yellow Brick Road",
-    "year": 1973,
-    "accent": "#E8CD87",
-    "glow": "#77653F",
-    "bg": "#211D18",
-    "cover": "./assets/covers/elton.jpg"
-  },
-  {
-    "id": "fugazi",
-    "title": "I'm So Tired",
-    "lines": [
-      "I'm So Tired"
-    ],
-    "artist": "Fugazi",
-    "album": "Instrument Soundtrack",
-    "year": 1999,
-    "accent": "#F6B56E",
-    "glow": "#7B4527",
-    "bg": "#201714",
-    "cover": "./assets/covers/fugazi.jpg"
-  },
-  {
-    "id": "cure",
-    "title": "Boys Don't Cry",
-    "lines": [
-      "Boys Don't Cry"
-    ],
-    "artist": "The Cure",
-    "album": "Boys Don't Cry",
-    "year": 1979,
-    "accent": "#F1D55F",
-    "glow": "#285E77",
-    "bg": "#152329",
-    "cover": "./assets/covers/cure.jpg"
+    "artist": "Radiohead",
+    "album": "OK Computer",
+    "year": 1997,
+    "accent": "#BBE2EC",
+    "glow": "#486B80",
+    "bg": "#17222C",
+    "cover": "./assets/covers/radiohead.jpg"
   },
   {
     "id": "smiths",
@@ -196,60 +149,19 @@
     "cover": "./assets/covers/smiths.jpg"
   },
   {
-    "id": "clash",
-    "title": "London Calling",
+    "id": "thats-life",
+    "title": "That's Life",
     "lines": [
-      "London Calling"
+      "That's Life"
     ],
-    "artist": "The Clash",
-    "album": "London Calling",
-    "year": 1979,
-    "accent": "#ECA2A8",
-    "glow": "#364C3C",
-    "bg": "#181C18",
-    "cover": "./assets/covers/clash.jpg"
-  },
-  {
-    "id": "machinegirl",
-    "title": "Ghost",
-    "lines": [
-      "Ghost"
-    ],
-    "artist": "Machine Girl",
-    "album": "WLFGRL",
-    "year": 2014,
-    "accent": "#D6EB76",
-    "glow": "#40592E",
-    "bg": "#152019",
-    "cover": "./assets/covers/machinegirl.jpg"
-  },
-  {
-    "id": "radiohead",
-    "title": "Karma Police",
-    "lines": [
-      "Karma Police"
-    ],
-    "artist": "Radiohead",
-    "album": "OK Computer",
-    "year": 1997,
-    "accent": "#BBE2EC",
-    "glow": "#486B80",
-    "bg": "#17222C",
-    "cover": "./assets/covers/radiohead.jpg"
-  },
-  {
-    "id": "mosdef",
-    "title": "Ms. Fat Booty",
-    "lines": [
-      "Ms. Fat Booty"
-    ],
-    "artist": "Mos Def",
-    "album": "Black on Both Sides",
-    "year": 1999,
-    "accent": "#E7B36D",
-    "glow": "#6F4227",
-    "bg": "#1C1715",
-    "cover": "./assets/covers/mosdef.jpg"
+    "artist": "Frank Sinatra",
+    "album": "That's Life",
+    "year": 1966,
+    "accent": "#91D9FA",
+    "glow": "#5A4E7A",
+    "bg": "#1C192D",
+    "source": "https://open.spotify.com/track/4FmCUATNIarCQh72JYdvnm",
+    "cover": "./assets/covers/thats-life.jpg"
   },
   {
     "id": "cage",
@@ -266,32 +178,109 @@
     "cover": "./assets/covers/cage.jpg"
   },
   {
-    "id": "justice",
-    "title": "Valentine",
+    "id": "machinegirl",
+    "title": "Ghost",
     "lines": [
-      "Valentine"
+      "Ghost"
     ],
-    "artist": "Justice",
-    "album": "† (Cross)",
-    "year": 2007,
-    "accent": "#E4BD6B",
-    "glow": "#5F4823",
-    "bg": "#1A1712",
-    "cover": "./assets/covers/justice.jpg"
+    "artist": "Machine Girl",
+    "album": "WLFGRL",
+    "year": 2014,
+    "accent": "#D6EB76",
+    "glow": "#40592E",
+    "bg": "#152019",
+    "cover": "./assets/covers/machinegirl.jpg"
   },
   {
-    "id": "aphex",
-    "title": "Xtal",
+    "id": "crimson",
+    "title": "The Court of the Crimson King",
     "lines": [
-      "Xtal"
+      "The Court of the",
+      "Crimson King"
     ],
-    "artist": "Aphex Twin",
-    "album": "Selected Ambient Works 85–92",
-    "year": 1992,
-    "accent": "#DDE3E8",
-    "glow": "#50535B",
-    "bg": "#17191E",
-    "cover": "./assets/covers/aphex.jpg"
+    "artist": "King Crimson",
+    "album": "In the Court of the Crimson King",
+    "year": 1969,
+    "accent": "#EFB1A8",
+    "glow": "#703939",
+    "bg": "#20181B",
+    "cover": "./assets/covers/crimson.jpg"
+  },
+  {
+    "id": "elton",
+    "title": "Goodbye Yellow Brick Road",
+    "lines": [
+      "Goodbye Yellow",
+      "Brick Road"
+    ],
+    "artist": "Elton John",
+    "album": "Goodbye Yellow Brick Road",
+    "year": 1973,
+    "accent": "#E8CD87",
+    "glow": "#77653F",
+    "bg": "#211D18",
+    "cover": "./assets/covers/elton.jpg"
+  },
+  {
+    "id": "the-world-is-yours",
+    "title": "The World Is Yours",
+    "lines": [
+      "The World",
+      "Is Yours"
+    ],
+    "artist": "Nas",
+    "album": "Illmatic",
+    "year": 1994,
+    "accent": "#E0AD92",
+    "glow": "#765249",
+    "bg": "#261D1B",
+    "source": "https://music.apple.com/us/song/662324541",
+    "cover": "./assets/covers/illmatic.jpg"
+  },
+  {
+    "id": "psycho-killer",
+    "title": "Psycho Killer",
+    "lines": [
+      "Psycho Killer"
+    ],
+    "artist": "Talking Heads",
+    "album": "Talking Heads: 77",
+    "year": 1977,
+    "accent": "#D4E18A",
+    "glow": "#873C2E",
+    "bg": "#281917",
+    "source": "https://open.spotify.com/album/0r7o2FeARRr23EZ0TJ0a8S",
+    "cover": "./assets/covers/talking-heads-77.jpg"
+  },
+  {
+    "id": "worlds-end-rhapsody",
+    "title": "World's End Rhapsody",
+    "lines": [
+      "World's End",
+      "Rhapsody"
+    ],
+    "artist": "Nujabes",
+    "album": "Modal Soul",
+    "year": 2005,
+    "accent": "#FFB28A",
+    "glow": "#874637",
+    "bg": "#281A20",
+    "source": "https://open.spotify.com/track/7BBZGDSZbsb4Esi8YB94HT",
+    "cover": "./assets/covers/modal-soul.jpg"
+  },
+  {
+    "id": "clash",
+    "title": "London Calling",
+    "lines": [
+      "London Calling"
+    ],
+    "artist": "The Clash",
+    "album": "London Calling",
+    "year": 1979,
+    "accent": "#ECA2A8",
+    "glow": "#364C3C",
+    "bg": "#181C18",
+    "cover": "./assets/covers/clash.jpg"
   },
   {
     "id": "nujabes",
@@ -306,6 +295,330 @@
     "glow": "#5F6F53",
     "bg": "#20271F",
     "cover": "./assets/covers/nujabes.jpg"
+  },
+  {
+    "id": "jigsaw-falling-into-place",
+    "title": "Jigsaw Falling Into Place",
+    "lines": [
+      "Jigsaw Falling",
+      "Into Place"
+    ],
+    "artist": "Radiohead",
+    "album": "In Rainbows",
+    "year": 2007,
+    "accent": "#F4C36C",
+    "glow": "#794347",
+    "bg": "#221A21",
+    "source": "https://music.apple.com/us/song/1109715469",
+    "cover": "./assets/covers/in-rainbows.jpg"
+  },
+  {
+    "id": "famous",
+    "title": "Famous",
+    "lines": [
+      "Famous"
+    ],
+    "artist": "Kanye West",
+    "album": "The Life of Pablo",
+    "year": 2016,
+    "accent": "#FFAB78",
+    "glow": "#8D4A36",
+    "bg": "#281B17",
+    "source": "https://music.apple.com/us/song/1443063974",
+    "cover": "./assets/covers/the-life-of-pablo.jpg"
+  },
+  {
+    "id": "space-oddity",
+    "title": "Space Oddity",
+    "lines": [
+      "Space Oddity"
+    ],
+    "artist": "David Bowie",
+    "album": "David Bowie (aka Space Oddity)",
+    "year": 1969,
+    "accent": "#BAEEB9",
+    "glow": "#225D79",
+    "bg": "#10232A",
+    "source": "https://open.spotify.com/track/72Z17vmmeQKAg8bptWvpVG",
+    "cover": "./assets/covers/david-bowie-1969.webp"
+  },
+  {
+    "id": "ghost-town",
+    "title": "Ghost Town",
+    "lines": [
+      "Ghost Town"
+    ],
+    "artist": "Kanye West feat. PARTYNEXTDOOR",
+    "album": "ye",
+    "year": 2018,
+    "accent": "#B9D8E6",
+    "glow": "#3D607A",
+    "bg": "#171F2B",
+    "source": "https://music.apple.com/us/song/1441456790",
+    "cover": "./assets/covers/ye.jpg"
+  },
+  {
+    "id": "pride",
+    "title": "PRIDE.",
+    "lines": [
+      "PRIDE."
+    ],
+    "artist": "Kendrick Lamar",
+    "album": "DAMN.",
+    "year": 2017,
+    "accent": "#FF9E98",
+    "glow": "#743D4A",
+    "bg": "#241921",
+    "source": "https://music.apple.com/us/song/1440882161",
+    "cover": "./assets/covers/damn.jpg"
+  },
+  {
+    "id": "a-day-in-the-life",
+    "title": "A Day in the Life",
+    "lines": [
+      "A Day in",
+      "the Life"
+    ],
+    "artist": "The Beatles",
+    "album": "Sgt. Pepper's Lonely Hearts Club Band",
+    "year": 1967,
+    "accent": "#E8CE79",
+    "glow": "#527D74",
+    "bg": "#1D292C",
+    "source": "https://music.apple.com/us/song/1441165168",
+    "cover": "./assets/covers/sgt-peppers-lonely-hearts-club-band.jpg"
+  },
+  {
+    "id": "fell-in-love-at-the-water",
+    "title": "Fell in Love (At the Water)",
+    "lines": [
+      "Fell in Love",
+      "(At the Water)"
+    ],
+    "artist": "Candy Claws",
+    "album": "Ceres & Calypso in the Deep Time",
+    "year": 2013,
+    "accent": "#F1C3A7",
+    "glow": "#59734B",
+    "bg": "#1C241A",
+    "source": "https://open.spotify.com/track/0jUjmILpt5fjpMubv5bD30",
+    "cover": "./assets/covers/ceres-calypso.jpg"
+  },
+  {
+    "id": "touch-the-sky",
+    "title": "Touch the Sky",
+    "lines": [
+      "Touch the Sky"
+    ],
+    "artist": "Kanye West feat. Lupe Fiasco",
+    "album": "Late Registration",
+    "year": 2005,
+    "accent": "#E4C77A",
+    "glow": "#455C6B",
+    "bg": "#181C24",
+    "source": "https://music.apple.com/us/song/1440763831",
+    "cover": "./assets/covers/late-registration.jpg"
+  },
+  {
+    "id": "giant-steps",
+    "title": "Giant Steps",
+    "lines": [
+      "Giant Steps"
+    ],
+    "artist": "John Coltrane",
+    "album": "Giant Steps",
+    "year": 1960,
+    "accent": "#FF9B8E",
+    "glow": "#754744",
+    "bg": "#231917",
+    "source": "https://open.spotify.com/track/47vmcuvMWFIsMaiHFIGSIu",
+    "cover": "./assets/covers/giant-steps.jpg"
+  },
+  {
+    "id": "feel-good-inc",
+    "title": "Feel Good Inc.",
+    "lines": [
+      "Feel Good",
+      "Inc."
+    ],
+    "artist": "Gorillaz feat. De La Soul",
+    "album": "Demon Days",
+    "year": 2005,
+    "accent": "#D4DBB8",
+    "glow": "#4C636A",
+    "bg": "#142329",
+    "source": "https://music.apple.com/us/song/850571371",
+    "cover": "./assets/covers/demon-days.jpg"
+  },
+  {
+    "id": "qkthr",
+    "title": "QKThr",
+    "lines": [
+      "QKThr"
+    ],
+    "artist": "Aphex Twin",
+    "album": "Drukqs",
+    "year": 2001,
+    "accent": "#EAC299",
+    "glow": "#674932",
+    "bg": "#231B18",
+    "source": "https://music.apple.com/us/song/282559931",
+    "cover": "./assets/covers/drukqs.jpg"
+  },
+  {
+    "id": "mosdef",
+    "title": "Ms. Fat Booty",
+    "lines": [
+      "Ms. Fat Booty"
+    ],
+    "artist": "Mos Def",
+    "album": "Black on Both Sides",
+    "year": 1999,
+    "accent": "#E7B36D",
+    "glow": "#6F4227",
+    "bg": "#1C1715",
+    "cover": "./assets/covers/mosdef.jpg"
+  },
+  {
+    "id": "please-please-please-let-me-get-what-i-want",
+    "title": "Please, Please, Please Let Me Get What I Want",
+    "lines": [
+      "Please, Please,",
+      "Please Let Me Get",
+      "What I Want"
+    ],
+    "artist": "Deftones",
+    "album": "B-Sides & Rarities",
+    "year": 2005,
+    "accent": "#E8D294",
+    "glow": "#5D4D2E",
+    "bg": "#1D1B15",
+    "source": "https://music.apple.com/us/song/339542681",
+    "cover": "./assets/covers/b-sides-and-rarities.jpg"
+  },
+  {
+    "id": "vanished",
+    "title": "Vanished",
+    "lines": [
+      "Vanished"
+    ],
+    "artist": "Crystal Castles",
+    "album": "Crystal Castles",
+    "year": 2008,
+    "accent": "#C3CEE9",
+    "glow": "#4C455F",
+    "bg": "#171720",
+    "source": "https://open.spotify.com/track/0Q2YGyMeeZMAvzebtxoQ5f",
+    "cover": "./assets/covers/crystal-castles.jpg"
+  },
+  {
+    "id": "down-by-the-seaside",
+    "title": "Down by the Seaside",
+    "lines": [
+      "Down by the",
+      "Seaside"
+    ],
+    "artist": "Led Zeppelin",
+    "album": "Physical Graffiti",
+    "year": 1975,
+    "accent": "#F1CC9C",
+    "glow": "#765C46",
+    "bg": "#211B18",
+    "source": "https://open.spotify.com/track/0AOnpRWH1YSIjOP8g5fFLw",
+    "cover": "./assets/covers/physical-graffiti.jpg"
+  },
+  {
+    "id": "liquid-swords",
+    "title": "Liquid Swords",
+    "lines": [
+      "Liquid Swords"
+    ],
+    "artist": "GZA",
+    "album": "Liquid Swords",
+    "year": 1995,
+    "accent": "#8ED5E9",
+    "glow": "#3F6272",
+    "bg": "#141C25",
+    "source": "https://music.apple.com/us/song/1440835692",
+    "cover": "./assets/covers/liquid-swords.jpg"
+  },
+  {
+    "id": "cream",
+    "title": "C.R.E.A.M.",
+    "lines": [
+      "C.R.E.A.M."
+    ],
+    "artist": "Wu-Tang Clan",
+    "album": "Enter the Wu-Tang (36 Chambers)",
+    "year": 1993,
+    "accent": "#F6CA61",
+    "glow": "#79532E",
+    "bg": "#261C18",
+    "source": "https://www.youtube.com/watch?v=QWfHUU4tz5c",
+    "cover": "./assets/covers/enter-the-wu-tang-36-chambers.jpg"
+  },
+  {
+    "id": "harness-your-hopes",
+    "title": "Harness Your Hopes",
+    "lines": [
+      "Harness",
+      "Your Hopes"
+    ],
+    "artist": "Pavement",
+    "album": "Spit on a Stranger",
+    "year": 1999,
+    "accent": "#F5B1A5",
+    "glow": "#934746",
+    "bg": "#2A1C21",
+    "source": "https://www.youtube.com/watch?v=w2Ww_O3ceKU",
+    "cover": "./assets/covers/spit-on-a-stranger.jpg"
+  },
+  {
+    "id": "common-people",
+    "title": "Common People",
+    "lines": [
+      "Common",
+      "People"
+    ],
+    "artist": "Pulp",
+    "album": "Different Class",
+    "year": 1995,
+    "accent": "#D6DFD8",
+    "glow": "#48626C",
+    "bg": "#192429",
+    "source": "https://music.apple.com/us/song/1444021190",
+    "cover": "./assets/covers/different-class.jpg"
+  },
+  {
+    "id": "this-must-be-the-place",
+    "title": "This Must Be the Place (Naive Melody)",
+    "lines": [
+      "This Must Be",
+      "the Place",
+      "(Naive Melody)"
+    ],
+    "artist": "Talking Heads",
+    "album": "Speaking in Tongues",
+    "year": 1983,
+    "accent": "#BFD3F2",
+    "glow": "#4A6589",
+    "bg": "#1B2231",
+    "source": "https://music.apple.com/us/album/this-must-be-the-place-naive-melody/300202199?i=300202271",
+    "cover": "./assets/covers/speaking-in-tongues.jpg"
+  },
+  {
+    "id": "fugazi",
+    "title": "I'm So Tired",
+    "lines": [
+      "I'm So Tired"
+    ],
+    "artist": "Fugazi",
+    "album": "Instrument Soundtrack",
+    "year": 1999,
+    "accent": "#F6B56E",
+    "glow": "#7B4527",
+    "bg": "#201714",
+    "cover": "./assets/covers/fugazi.jpg"
   },
   {
     "id": "deathgrips",
@@ -323,6 +636,52 @@
     "cover": "./assets/covers/deathgrips.jpg"
   },
   {
+    "id": "john-mclaughlin",
+    "title": "John McLaughlin",
+    "lines": [
+      "John",
+      "McLaughlin"
+    ],
+    "artist": "Miles Davis",
+    "album": "Bitches Brew",
+    "year": 1970,
+    "accent": "#94E7E8",
+    "glow": "#356A74",
+    "bg": "#142025",
+    "source": "https://www.milesdavis.com/track/john-mclaughlin/",
+    "cover": "./assets/covers/bitches-brew.jpg"
+  },
+  {
+    "id": "beleza-pula",
+    "title": "Beleza Pula",
+    "lines": [
+      "Beleza Pula"
+    ],
+    "artist": "Masayoshi Takanaka",
+    "album": "Brasilian Skies",
+    "year": 1978,
+    "accent": "#F6CB91",
+    "glow": "#4A5F91",
+    "bg": "#151D31",
+    "source": "https://open.spotify.com/album/0zXeZw0oFC2Db99RqlfHur",
+    "cover": "./assets/covers/brasilian-skies.jpg"
+  },
+  {
+    "id": "aphex",
+    "title": "Pulsewidth",
+    "lines": [
+      "Pulsewidth"
+    ],
+    "artist": "Aphex Twin",
+    "album": "Selected Ambient Works 85–92",
+    "year": 1992,
+    "accent": "#DDE3E8",
+    "glow": "#50535B",
+    "bg": "#17191E",
+    "source": "https://music.apple.com/us/album/pulsewidth/1668862636?i=1668862662",
+    "cover": "./assets/covers/aphex.jpg"
+  },
+  {
     "id": "danny",
     "title": "Ain't It Funny",
     "lines": [
@@ -335,5 +694,856 @@
     "glow": "#443B76",
     "bg": "#19162A",
     "cover": "./assets/covers/danny.jpg"
+  },
+  {
+    "id": "cherry-coloured-funk",
+    "title": "Cherry-coloured Funk",
+    "lines": [
+      "Cherry-coloured",
+      "Funk"
+    ],
+    "artist": "Cocteau Twins",
+    "album": "Heaven or Las Vegas",
+    "year": 1990,
+    "accent": "#FFB373",
+    "glow": "#793F52",
+    "bg": "#171829",
+    "source": "https://open.spotify.com/track/37pKTyMwalomKCZjxTc2QZ",
+    "cover": "./assets/covers/heaven-or-las-vegas.jpg"
+  },
+  {
+    "id": "bob",
+    "title": "B.O.B. (Bombs Over Baghdad)",
+    "lines": [
+      "B.O.B.",
+      "(Bombs Over Baghdad)"
+    ],
+    "artist": "OutKast",
+    "album": "Stankonia",
+    "year": 2000,
+    "accent": "#E9BD9A",
+    "glow": "#625047",
+    "bg": "#201A18",
+    "source": "https://open.spotify.com/track/3WibbMr6canxRJXhNtAvLU",
+    "cover": "./assets/covers/stankonia.jpg"
+  },
+  {
+    "id": "love-me-tender",
+    "title": "Love Me Tender",
+    "lines": [
+      "Love Me",
+      "Tender"
+    ],
+    "artist": "Elvis Presley",
+    "album": "Love Me Tender",
+    "year": 1956,
+    "accent": "#ECAEA5",
+    "glow": "#785168",
+    "bg": "#241C28",
+    "source": "https://www.elvisthemusic.com/track/love-me-tender/",
+    "cover": "./assets/covers/love-me-tender.jpg"
+  },
+  {
+    "id": "someday",
+    "title": "Someday",
+    "lines": [
+      "Someday"
+    ],
+    "artist": "The Strokes",
+    "album": "Is This It",
+    "year": 2001,
+    "accent": "#EEE3D9",
+    "glow": "#64534F",
+    "bg": "#211D1C",
+    "source": "https://music.apple.com/us/song/266376993",
+    "cover": "./assets/covers/is-this-it.jpg"
+  },
+  {
+    "id": "pink-floyd-time",
+    "title": "Time",
+    "lines": [
+      "Time"
+    ],
+    "artist": "Pink Floyd",
+    "album": "The Dark Side of the Moon",
+    "year": 1973,
+    "accent": "#CEE0DB",
+    "glow": "#36535E",
+    "bg": "#141B20",
+    "source": "https://music.apple.com/us/song/1065973706",
+    "cover": "./assets/covers/the-dark-side-of-the-moon.jpg"
+  },
+  {
+    "id": "plastic",
+    "title": "Plastic Beach",
+    "lines": [
+      "Plastic",
+      "Beach"
+    ],
+    "artist": "Gorillaz",
+    "album": "Plastic Beach",
+    "year": 2010,
+    "accent": "#F8BE96",
+    "glow": "#794334",
+    "bg": "#241717",
+    "source": "https://music.apple.com/us/album/plastic-beach-feat-mick-jones-and-paul-simonon/850569437?i=850569484",
+    "cover": "./assets/covers/plastic.jpg"
+  },
+  {
+    "id": "after-the-dance",
+    "title": "After the Dance",
+    "lines": [
+      "After the",
+      "Dance"
+    ],
+    "artist": "Marvin Gaye",
+    "album": "I Want You",
+    "year": 1976,
+    "accent": "#EBC489",
+    "glow": "#7D4A32",
+    "bg": "#241813",
+    "source": "https://music.apple.com/us/song/1440815587",
+    "cover": "./assets/covers/i-want-you.jpg"
+  },
+  {
+    "id": "i-get-ideas",
+    "title": "(When We Are Dancing) I Get Ideas",
+    "lines": [
+      "(When We Are Dancing)",
+      "I Get Ideas"
+    ],
+    "artist": "Louis Armstrong",
+    "album": "Satchmo Serenades",
+    "year": 1952,
+    "accent": "#C4DEEB",
+    "glow": "#566C7B",
+    "bg": "#182228",
+    "source": "https://music.apple.com/us/song/1443240700",
+    "cover": "./assets/covers/satchmo-serenades.jpg"
+  },
+  {
+    "id": "all-the-things-you-are",
+    "title": "All the Things You Are",
+    "lines": [
+      "All the Things",
+      "You Are"
+    ],
+    "artist": "Dizzy Gillespie",
+    "album": "Groovin' High",
+    "year": 1955,
+    "accent": "#F3D375",
+    "glow": "#6D5529",
+    "bg": "#211B12",
+    "source": "https://music.apple.com/us/song/1434611538",
+    "cover": "./assets/covers/groovin-high.jpg"
+  },
+  {
+    "id": "down-under",
+    "title": "Down Under",
+    "lines": [
+      "Down Under"
+    ],
+    "artist": "Men at Work",
+    "album": "Business as Usual",
+    "year": 1981,
+    "accent": "#FBE855",
+    "glow": "#6C5E1C",
+    "bg": "#211E11",
+    "source": "https://music.apple.com/us/song/282960968",
+    "cover": "./assets/covers/business-as-usual.jpg"
+  },
+  {
+    "id": "get-by",
+    "title": "Get By",
+    "lines": [
+      "Get By"
+    ],
+    "artist": "Talib Kweli",
+    "album": "Quality",
+    "year": 2002,
+    "accent": "#F6D099",
+    "glow": "#674B39",
+    "bg": "#23201B",
+    "source": "https://open.spotify.com/track/1LM6EReMkAxuDXDF26ekl2",
+    "cover": "./assets/covers/quality.jpg"
+  },
+  {
+    "id": "wouldnt-it-be-nice",
+    "title": "Wouldn't It Be Nice",
+    "lines": [
+      "Wouldn't It",
+      "Be Nice"
+    ],
+    "artist": "The Beach Boys",
+    "album": "Pet Sounds",
+    "year": 1966,
+    "accent": "#F3DC80",
+    "glow": "#466A48",
+    "bg": "#19241B",
+    "source": "https://music.apple.com/us/song/1440843108",
+    "cover": "./assets/covers/pet-sounds.jpg"
+  },
+  {
+    "id": "aruarian-dance",
+    "title": "Aruarian Dance",
+    "lines": [
+      "Aruarian",
+      "Dance"
+    ],
+    "artist": "Nujabes",
+    "album": "Samurai Champloo Music Record Departure",
+    "year": 2004,
+    "accent": "#C6BCEA",
+    "glow": "#585484",
+    "bg": "#1E2037",
+    "source": "https://music.apple.com/us/song/1721843001",
+    "cover": "./assets/covers/samurai-champloo-departure.jpg"
+  },
+  {
+    "id": "ganja-smuggling",
+    "title": "Ganja Smuggling",
+    "lines": [
+      "Ganja",
+      "Smuggling"
+    ],
+    "artist": "Eek-A-Mouse",
+    "album": "Wa-Do-Dem",
+    "year": 1982,
+    "accent": "#FFD568",
+    "glow": "#216A89",
+    "bg": "#121F31",
+    "source": "https://open.spotify.com/track/3sxLTMh3mPRCQcHY5FI2ll",
+    "cover": "./assets/covers/wa-do-dem.jpg"
+  },
+  {
+    "id": "4-44",
+    "title": "4:44",
+    "lines": [
+      "4:44"
+    ],
+    "artist": "JAY-Z",
+    "album": "4:44",
+    "year": 2017,
+    "accent": "#F6CDA8",
+    "glow": "#855B42",
+    "bg": "#241C17",
+    "source": "https://music.apple.com/us/song/1440935862",
+    "cover": "./assets/covers/4-44.jpg"
+  },
+  {
+    "id": "autumn-leaves",
+    "title": "Autumn Leaves (Les feuilles mortes)",
+    "lines": [
+      "Autumn",
+      "Leaves",
+      "(Les feuilles",
+      "mortes)"
+    ],
+    "artist": "Cannonball Adderley",
+    "album": "Things Are Getting Better (feat. Milt Jackson)",
+    "year": 2011,
+    "accent": "#CDDAC9",
+    "glow": "#5A7160",
+    "bg": "#202923",
+    "source": "https://open.spotify.com/track/4gl8QR0e7OU1b8LAeechao",
+    "cover": "./assets/covers/things-are-getting-better.jpg"
+  },
+  {
+    "id": "e-coli",
+    "title": "E. Coli",
+    "lines": [
+      "E. Coli"
+    ],
+    "artist": "The Alchemist feat. Earl Sweatshirt",
+    "album": "Bread",
+    "year": 2018,
+    "accent": "#EACCA4",
+    "glow": "#705C45",
+    "bg": "#251D17",
+    "source": "https://www.youtube.com/watch?v=3wbFjrbU1t4",
+    "cover": "./assets/covers/bread.jpg"
+  },
+  {
+    "id": "im-god",
+    "title": "I'm God",
+    "lines": [
+      "I'm God"
+    ],
+    "artist": "Lil B",
+    "album": "6 Kiss",
+    "year": 2009,
+    "accent": "#C5D9F2",
+    "glow": "#4C638C",
+    "bg": "#1D2235",
+    "source": "https://music.apple.com/us/album/im-god/6812075857?i=6812075861",
+    "cover": "./assets/covers/6-kiss.jpg"
+  },
+  {
+    "id": "chase-the-devil",
+    "title": "Chase The Devil",
+    "lines": [
+      "Chase",
+      "The Devil"
+    ],
+    "artist": "Max Romeo & The Upsetters",
+    "album": "War Ina Babylon",
+    "year": 1976,
+    "accent": "#E8C3D7",
+    "glow": "#734E67",
+    "bg": "#261C27",
+    "source": "https://music.apple.com/us/song/1469584945",
+    "cover": "./assets/covers/war-ina-babylon.jpg"
+  },
+  {
+    "id": "southern-nights",
+    "title": "Southern Nights",
+    "lines": [
+      "Southern",
+      "Nights"
+    ],
+    "artist": "Glen Campbell",
+    "album": "Southern Nights",
+    "year": 1977,
+    "accent": "#86C3C6",
+    "glow": "#2E6472",
+    "bg": "#142327",
+    "source": "https://music.apple.com/us/song/714827435",
+    "cover": "./assets/covers/southern-nights.jpg"
+  },
+  {
+    "id": "waves",
+    "title": "Waves",
+    "lines": [
+      "Waves"
+    ],
+    "artist": "Joey Bada$$",
+    "album": "1999",
+    "year": 2012,
+    "accent": "#D8C676",
+    "glow": "#66623B",
+    "bg": "#252419",
+    "source": "https://open.spotify.com/track/7J0jThBhBVPRiRQuH2DoKL",
+    "cover": "./assets/covers/1999.jpg"
+  },
+  {
+    "id": "golden-brown",
+    "title": "Golden Brown",
+    "lines": [
+      "Golden Brown"
+    ],
+    "artist": "The Stranglers",
+    "album": "La Folie",
+    "year": 1981,
+    "accent": "#D2CFEC",
+    "glow": "#4A4C77",
+    "bg": "#1B1B2B",
+    "source": "https://music.apple.com/us/song/696838901",
+    "cover": "./assets/covers/la-folie.jpg"
+  },
+  {
+    "id": "while-my-guitar-gently-weeps",
+    "title": "While My Guitar Gently Weeps",
+    "lines": [
+      "While My",
+      "Guitar",
+      "Gently Weeps"
+    ],
+    "artist": "The Beatles",
+    "album": "The Beatles (The White Album)",
+    "year": 1968,
+    "accent": "#EFEDE9",
+    "glow": "#656669",
+    "bg": "#1D1E22",
+    "source": "https://music.apple.com/us/album/while-my-guitar-gently-weeps/1441133180?i=1441133644",
+    "cover": "./assets/covers/the-white-album.jpg"
+  },
+  {
+    "id": "hoe-cakes",
+    "title": "Hoe Cakes",
+    "lines": [
+      "Hoe Cakes"
+    ],
+    "artist": "MF DOOM",
+    "album": "MM..FOOD",
+    "year": 2004,
+    "accent": "#C5D6A7",
+    "glow": "#526949",
+    "bg": "#20271F",
+    "source": "https://music.apple.com/us/song/1516750773",
+    "cover": "./assets/covers/mm-food.jpg"
+  },
+  {
+    "id": "milestones-alternate-take",
+    "title": "Milestones (Alternate Take)",
+    "lines": [
+      "Milestones",
+      "(Alternate Take)"
+    ],
+    "artist": "Miles Davis",
+    "album": "Milestones",
+    "year": 1958,
+    "accent": "#DBCA90",
+    "glow": "#805E49",
+    "bg": "#29211E",
+    "source": "https://www.milesdavis.com/track/milestones-alternate-take/",
+    "cover": "./assets/covers/milestones.jpg"
+  },
+  {
+    "id": "moanin",
+    "title": "Moanin'",
+    "lines": [
+      "Moanin'"
+    ],
+    "artist": "Art Blakey & The Jazz Messengers",
+    "album": "Moanin'",
+    "year": 1958,
+    "accent": "#D9CC88",
+    "glow": "#65643D",
+    "bg": "#242419",
+    "source": "https://music.apple.com/us/song/725816540",
+    "cover": "./assets/covers/moanin.jpg"
+  },
+  {
+    "id": "feels-like-we-only-go-backwards",
+    "title": "Feels Like We Only Go Backwards",
+    "lines": [
+      "Feels Like",
+      "We Only Go",
+      "Backwards"
+    ],
+    "artist": "Tame Impala",
+    "album": "Lonerism",
+    "year": 2012,
+    "accent": "#EBC89A",
+    "glow": "#4F6A6C",
+    "bg": "#242631",
+    "source": "https://music.apple.com/us/song/1440826088",
+    "cover": "./assets/covers/lonerism.jpg"
+  },
+  {
+    "id": "i-dont-want-to-set-the-world-on-fire",
+    "title": "I Don't Want to Set the World on Fire",
+    "lines": [
+      "I Don't Want",
+      "to Set the",
+      "World on",
+      "Fire"
+    ],
+    "artist": "The Ink Spots",
+    "album": "Street of Dreams (Expanded Edition)",
+    "year": 1955,
+    "accent": "#DEABB9",
+    "glow": "#5D466C",
+    "bg": "#231F30",
+    "source": "https://open.spotify.com/track/1MEjcagNOXLDB6DUnsE3ZL",
+    "cover": "./assets/covers/street-of-dreams.jpg"
+  },
+  {
+    "id": "beetlebum",
+    "title": "Beetlebum",
+    "lines": [
+      "Beetlebum"
+    ],
+    "artist": "Blur",
+    "album": "Blur",
+    "year": 1997,
+    "accent": "#FFD47B",
+    "glow": "#97532D",
+    "bg": "#2B211B",
+    "source": "https://www.youtube.com/watch?v=o_RaZPmeJCU",
+    "cover": "./assets/covers/blur.jpg"
+  },
+  {
+    "id": "early-summer",
+    "title": "Early Summer",
+    "lines": [
+      "Early Summer"
+    ],
+    "artist": "Ryo Fukui",
+    "album": "Scenery",
+    "year": 1976,
+    "accent": "#EE9386",
+    "glow": "#7D372F",
+    "bg": "#27191C",
+    "source": "https://music.apple.com/us/song/1329457872",
+    "cover": "./assets/covers/scenery.jpg"
+  },
+  {
+    "id": "the-man-who-sold-the-world",
+    "title": "The Man Who Sold the World",
+    "lines": [
+      "The Man Who",
+      "Sold the World"
+    ],
+    "artist": "Nirvana",
+    "album": "MTV Unplugged in New York",
+    "year": 1994,
+    "accent": "#E9C5A0",
+    "glow": "#75464E",
+    "bg": "#261E26",
+    "source": "https://music.apple.com/us/song/1440892680",
+    "cover": "./assets/covers/mtv-unplugged-in-new-york.jpg"
+  },
+  {
+    "id": "first-love-late-spring",
+    "title": "First Love / Late Spring",
+    "lines": [
+      "First Love /",
+      "Late Spring"
+    ],
+    "artist": "Mitski",
+    "album": "Bury Me at Makeout Creek",
+    "year": 2014,
+    "accent": "#CAD7E1",
+    "glow": "#505D70",
+    "bg": "#1C212B",
+    "source": "https://mitski.bandcamp.com/track/first-love-late-spring",
+    "cover": "./assets/covers/bury-me-at-makeout-creek.jpg"
+  },
+  {
+    "id": "dont-look-back-in-anger",
+    "title": "Don't Look Back in Anger",
+    "lines": [
+      "Don't Look",
+      "Back in Anger"
+    ],
+    "artist": "Oasis",
+    "album": "(What's the Story) Morning Glory?",
+    "year": 1995,
+    "accent": "#D9D5BD",
+    "glow": "#655D51",
+    "bg": "#232422",
+    "source": "https://www.youtube.com/watch?v=aW_8kbyOKeQ",
+    "cover": "./assets/covers/morning-glory.jpg"
+  },
+  {
+    "id": "fazers",
+    "title": "Fazers",
+    "lines": [
+      "Fazers"
+    ],
+    "artist": "King Geedorah",
+    "album": "Take Me to Your Leader",
+    "year": 2003,
+    "accent": "#E9C089",
+    "glow": "#793F41",
+    "bg": "#2A1D21",
+    "source": "https://kinggeedorah.bandcamp.com/track/fazers",
+    "cover": "./assets/covers/take-me-to-your-leader.jpg"
+  },
+  {
+    "id": "nobody",
+    "title": "Nobody",
+    "lines": [
+      "Nobody"
+    ],
+    "artist": "Mitski",
+    "album": "Be the Cowboy",
+    "year": 2018,
+    "accent": "#F0C7CC",
+    "glow": "#78545F",
+    "bg": "#271D25",
+    "source": "https://music.apple.com/us/song/1373892799",
+    "cover": "./assets/covers/be-the-cowboy.jpg"
+  },
+  {
+    "id": "i-cant-handle-change",
+    "title": "I Can't Handle Change",
+    "lines": [
+      "I Can't",
+      "Handle Change"
+    ],
+    "artist": "ROAR",
+    "album": "I Can't Handle Change",
+    "year": 2010,
+    "accent": "#E4E0DE",
+    "glow": "#535056",
+    "bg": "#1B1A1D",
+    "source": "https://music.apple.com/us/song/1736275328",
+    "cover": "./assets/covers/i-cant-handle-change.jpg"
+  },
+  {
+    "id": "un-homme-et-une-femme",
+    "title": "Un homme et une femme",
+    "lines": [
+      "Un homme",
+      "et une femme"
+    ],
+    "artist": "Nicole Croisille & Pierre Barouh",
+    "album": "Un homme et une femme (Original Motion Picture Soundtrack)",
+    "year": 1966,
+    "accent": "#F2ADA3",
+    "glow": "#644044",
+    "bg": "#21191B",
+    "source": "https://music.apple.com/us/song/546983104",
+    "cover": "./assets/covers/un-homme-et-une-femme.jpg"
+  },
+  {
+    "id": "uletay-na-krylyakh-vetra",
+    "title": "Улетай на крыльях ветра",
+    "lines": [
+      "Улетай на",
+      "крыльях",
+      "ветра"
+    ],
+    "artist": "Александр Бородин",
+    "album": "Князь Игорь (действие II)",
+    "year": 1969,
+    "accent": "#E5CDA8",
+    "glow": "#796344",
+    "bg": "#251F19",
+    "source": "https://zvuk.com/track/78162097",
+    "cover": "./assets/covers/prince-igor.jpg"
+  },
+  {
+    "id": "beatles",
+    "title": "Strawberry Fields Forever",
+    "lines": [
+      "Strawberry Fields",
+      "Forever"
+    ],
+    "artist": "The Beatles",
+    "album": "Magical Mystery Tour",
+    "year": 1967,
+    "accent": "#F7D66F",
+    "glow": "#79602D",
+    "bg": "#211B25",
+    "cover": "./assets/covers/beatles.jpg"
+  },
+  {
+    "id": "pro-lov-ad",
+    "title": "Pro : Lov : Ad",
+    "lines": [
+      "Pro : Lov : Ad"
+    ],
+    "artist": "Sweet Trip",
+    "album": "velocity : design : comfort.",
+    "year": 2003,
+    "accent": "#B4DFDB",
+    "glow": "#595984",
+    "bg": "#22233B",
+    "source": "https://music.apple.com/us/song/299710290",
+    "cover": "./assets/covers/velocity-design-comfort.jpg"
+  },
+  {
+    "id": "like-a-rolling-stone",
+    "title": "Like a Rolling Stone",
+    "lines": [
+      "Like a",
+      "Rolling Stone"
+    ],
+    "artist": "Bob Dylan",
+    "album": "Highway 61 Revisited",
+    "year": 1965,
+    "accent": "#E7BD87",
+    "glow": "#76604E",
+    "bg": "#24201C",
+    "source": "https://music.apple.com/us/song/201281527",
+    "cover": "./assets/covers/highway-61-revisited.jpg"
+  },
+  {
+    "id": "age-of-consent",
+    "title": "Age of Consent",
+    "lines": [
+      "Age of",
+      "Consent"
+    ],
+    "artist": "New Order",
+    "album": "Power, Corruption & Lies",
+    "year": 1983,
+    "accent": "#E3D5CC",
+    "glow": "#685755",
+    "bg": "#23211F",
+    "source": "https://music.apple.com/us/song/1040982045",
+    "cover": "./assets/covers/power-corruption-and-lies.jpg"
+  },
+  {
+    "id": "snowman",
+    "title": "Snowman",
+    "lines": [
+      "Snowman"
+    ],
+    "artist": "Sia",
+    "album": "Everyday Is Christmas",
+    "year": 2017,
+    "accent": "#F0B8AA",
+    "glow": "#386A5F",
+    "bg": "#211F22",
+    "source": "https://www.youtube.com/watch?v=J_QGZspO4gg",
+    "cover": "./assets/covers/everyday-is-christmas.jpg"
+  },
+  {
+    "id": "when-you-die",
+    "title": "When You Die",
+    "lines": [
+      "When You Die"
+    ],
+    "artist": "MGMT",
+    "album": "Little Dark Age",
+    "year": 2018,
+    "accent": "#F3D378",
+    "glow": "#57482C",
+    "bg": "#1D1920",
+    "source": "https://music.apple.com/us/song/1334814532",
+    "cover": "./assets/covers/little-dark-age.jpg"
+  },
+  {
+    "id": "matrix",
+    "title": "Matrix",
+    "lines": [
+      "Matrix"
+    ],
+    "artist": "Dizzy Gillespie",
+    "album": "The Real Thing",
+    "year": 1970,
+    "accent": "#E5E4DF",
+    "glow": "#48494A",
+    "bg": "#19191A",
+    "source": "https://bbemusic.bandcamp.com/track/matrix",
+    "cover": "./assets/covers/the-real-thing.jpg"
+  },
+  {
+    "id": "praise-you",
+    "title": "Praise You",
+    "lines": [
+      "Praise You"
+    ],
+    "artist": "Fatboy Slim",
+    "album": "You've Come a Long Way, Baby",
+    "year": 1998,
+    "accent": "#EBC374",
+    "glow": "#8A623D",
+    "bg": "#2B231C",
+    "source": "https://music.apple.com/us/song/714928246",
+    "cover": "./assets/covers/youve-come-a-long-way-baby.jpg"
+  },
+  {
+    "id": "orange-colored-sky",
+    "title": "Orange Colored Sky",
+    "lines": [
+      "Orange",
+      "Colored Sky"
+    ],
+    "artist": "Nat \"King\" Cole",
+    "album": "The Classic Singles",
+    "year": 1950,
+    "accent": "#ECD4A8",
+    "glow": "#76604A",
+    "bg": "#25211D",
+    "source": "https://music.apple.com/us/song/716430880",
+    "cover": "./assets/covers/the-classic-singles.jpg"
+  },
+  {
+    "id": "move-your-feet",
+    "title": "Move Your Feet",
+    "lines": [
+      "Move",
+      "Your Feet"
+    ],
+    "artist": "Junior Senior",
+    "album": "D-D-Don't Don't Stop the Beat",
+    "year": 2002,
+    "accent": "#F0C8EB",
+    "glow": "#855581",
+    "bg": "#2A2034",
+    "source": "https://music.apple.com/us/song/1445169178",
+    "cover": "./assets/covers/d-d-dont-dont-stop-the-beat.jpg"
+  },
+  {
+    "id": "an-oscar-for-treadwell",
+    "title": "An Oscar For Treadwell (Alternate Take 3)",
+    "lines": [
+      "An Oscar",
+      "For Treadwell",
+      "(Alternate",
+      "Take 3)"
+    ],
+    "artist": "Dizzy Gillespie, Charlie Parker, Thelonious Monk, Curly Russell & Buddy Rich",
+    "album": "Bird and Diz (Expanded Edition)",
+    "year": 1952,
+    "accent": "#E7C5B7",
+    "glow": "#7F5862",
+    "bg": "#282029",
+    "source": "https://music.apple.com/us/album/an-oscar-for-treadwell-alternate-take-3/1435957132?i=1435957230",
+    "cover": "./assets/covers/bird-and-diz.jpg"
+  },
+  {
+    "id": "a-quick-one-before-the-eternal-worm-devours-connecticut",
+    "title": "A Quick One Before the Eternal Worm Devours Connecticut",
+    "lines": [
+      "A Quick One",
+      "Before the Eternal",
+      "Worm Devours",
+      "Connecticut"
+    ],
+    "artist": "Have a Nice Life",
+    "album": "Deathconsciousness",
+    "year": 2008,
+    "accent": "#E2C07A",
+    "glow": "#505C37",
+    "bg": "#1D2118",
+    "source": "https://haveanicelife.bandcamp.com/track/a-quick-one-before-the-eternal-worm-devours-connecticut",
+    "cover": "./assets/covers/deathconsciousness.jpg"
+  },
+  {
+    "id": "its-oh-so-quiet",
+    "title": "It's Oh So Quiet",
+    "lines": [
+      "It's Oh",
+      "So Quiet"
+    ],
+    "artist": "Björk",
+    "album": "Post",
+    "year": 1995,
+    "accent": "#F4B5D0",
+    "glow": "#86465D",
+    "bg": "#2B1D32",
+    "source": "https://music.apple.com/us/song/300205693",
+    "cover": "./assets/covers/post.jpg"
+  },
+  {
+    "id": "sing",
+    "title": "Sing",
+    "lines": [
+      "Sing"
+    ],
+    "artist": "Blur",
+    "album": "Leisure",
+    "year": 1991,
+    "accent": "#F5D885",
+    "glow": "#58568B",
+    "bg": "#222138",
+    "source": "https://music.apple.com/us/song/699605530",
+    "cover": "./assets/covers/leisure.jpg"
+  },
+  {
+    "id": "oblivion",
+    "title": "Oblivion",
+    "lines": [
+      "Oblivion"
+    ],
+    "artist": "Grimes",
+    "album": "Visions",
+    "year": 2012,
+    "accent": "#E2C9DC",
+    "glow": "#655265",
+    "bg": "#211C24",
+    "source": "https://www.youtube.com/watch?v=JtH68PJIQLE",
+    "cover": "./assets/covers/visions.jpg"
+  },
+  {
+    "id": "blue-monday",
+    "title": "Blue Monday",
+    "lines": [
+      "Blue Monday"
+    ],
+    "artist": "New Order",
+    "album": "Blue Monday",
+    "year": 1983,
+    "accent": "#A9B8D8",
+    "glow": "#484567",
+    "bg": "#191923",
+    "source": "https://music.apple.com/us/song/1488637990",
+    "cover": "./assets/covers/blue-monday.jpg"
   }
 ]

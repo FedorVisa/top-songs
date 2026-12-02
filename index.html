@@ -7,30 +7,38 @@
   <meta name="description" content="A personal archive of the songs that never get old.">
   <title>My Top 100 Songs of All Time</title>
   <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/atlas.css">
 </head>
 <body>
-  <header class="top">
-    <a href="#strokes" class="brand" id="home" aria-label="First song">
-      <span class="logo">♫</span>
-      <span>My Top 100<small>Songs of all time</small></span>
-    </a>
-    <div class="top-info">A personal archive<br><b id="edition">—</b></div>
-  </header>
-
-  <main id="deck" class="deck" tabindex="0" aria-label="Song ranking">
-    <p id="load-error" class="load-error" role="alert" hidden>The song list could not be loaded.</p>
-  </main>
-  <nav class="dotnav" id="dotnav" aria-label="Select a song"></nav>
-
-  <footer class="bottom">
-    <div class="counter"><b id="current">01</b><span> / <span id="total">—</span></span></div>
-    <div class="progress" aria-hidden="true"><i id="progress"></i></div>
-    <div class="control">
-      <small>Navigate</small>
-      <button id="prev" aria-label="Previous song" disabled>↑</button>
-      <button id="next" aria-label="Next song" disabled>↓</button>
+  <section id="intro-view" class="archive-view archive-intro" aria-label="LED opening screen">
+    <div id="intro-content" class="archive-intro-content">
+      <button id="enter-archive" class="archive-title" type="button" aria-label="Open track map" disabled>
+        <canvas id="intro-led-field" aria-hidden="true"></canvas>
+      </button>
     </div>
-  </footer>
+    <p id="load-error" class="archive-error" role="alert" hidden>The song list could not be loaded.</p>
+  </section>
+
+  <section id="map-view" class="archive-view archive-map" aria-label="Track index" hidden inert>
+    <div id="track-map" class="archive-grid" role="group" aria-label="Ranked tracks"></div>
+    <footer class="archive-map-footer">
+      <p id="map-readout" class="archive-map-readout"></p>
+      <button id="back-to-title" class="archive-all" type="button" aria-label="Return to opening screen">all</button>
+    </footer>
+  </section>
+
+  <section id="gallery-view" class="archive-view" aria-label="Song gallery" hidden inert>
+    <header class="top">
+      <div class="top-info">A personal archive<br><b id="edition">—</b></div>
+    </header>
+
+    <main id="deck" class="deck" tabindex="0" aria-label="Song ranking"></main>
+
+    <footer class="bottom">
+      <div class="counter"><b id="current">01</b><span> / <span id="total">—</span></span></div>
+      <button id="zoom-out" class="archive-all archive-zoom-out" type="button">All tracks</button>
+    </footer>
+  </section>
 
   <script type="module" src="./js/app.js"></script>
 </body>

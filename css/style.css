@@ -53,43 +53,9 @@ a {
   z-index: 20;
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: flex-start;
   padding: 30px var(--edge);
   pointer-events: none;
-}
-
-.brand {
-  display: flex;
-  gap: 13px;
-  align-items: center;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: .075em;
-  text-transform: uppercase;
-  line-height: 1.1;
-  pointer-events: auto;
-}
-
-.logo {
-  width: 33px;
-  height: 33px;
-  border: 1px solid #ffffff50;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  line-height: 1;
-  transform: rotate(-13deg);
-}
-
-.brand small {
-  display: block;
-  color: #c6c5c6;
-  font-size: 9px;
-  font-family: var(--mono);
-  letter-spacing: .1em;
-  margin-top: 4px;
-  font-weight: 400;
 }
 
 .top-info {
@@ -97,7 +63,7 @@ a {
   color: #d6d5d6;
   text-transform: uppercase;
   letter-spacing: .06em;
-  text-align: right;
+  text-align: left;
   pointer-events: auto;
 }
 
@@ -114,6 +80,14 @@ a {
   scroll-behavior: smooth;
   overscroll-behavior-y: contain;
   scrollbar-width: none;
+}
+
+.deck.transitioning {
+  scroll-snap-type: none;
+}
+
+.deck.step-scroll {
+  touch-action: pan-x pinch-zoom;
 }
 
 .load-error {
@@ -257,8 +231,10 @@ a {
 }
 
 .title {
+  font-family: Arial,Helvetica,sans-serif;
   font-size: clamp(55px,8.3vw,141px);
-  letter-spacing: -.075em;
+  letter-spacing: -.035em;
+  font-kerning: normal;
   line-height: .90;
   font-weight: 800;
   max-width: calc(100vw - 2*var(--edge) - 35px);
@@ -268,6 +244,10 @@ a {
 
 .title.compact {
   font-size: clamp(51px,7.4vw,125px);
+}
+
+.title.long {
+  font-size: clamp(30px,min(5.4vw,10vh),84px);
 }
 
 .title span {
@@ -346,69 +326,6 @@ a {
   font-size: 12px;
 }
 
-.dotnav {
-  position: fixed;
-  right: clamp(12px,2.4vw,34px);
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 30;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.dot {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 26px;
-  background: transparent;
-  border-radius: 20px;
-}
-
-.dot::before {
-  content: '';
-  height: 6px;
-  width: 6px;
-  background: #ffffff50;
-  border-radius: 50%;
-  transition: height .2s,width .2s,background .2s;
-  box-shadow: 0 0 0 1px #08090d20;
-}
-
-.dot.active::before {
-  width: 10px;
-  height: 10px;
-  background: var(--accent);
-  box-shadow: 0 0 10px color-mix(in srgb,var(--accent),transparent 50%);
-}
-
-.dot:hover::before {
-  background: #fff;
-}
-
-.dot-label {
-  position: absolute;
-  right: 34px;
-  opacity: 0;
-  transform: translateX(4px);
-  transition: opacity .2s,transform .2s;
-  pointer-events: none;
-  background: #131418ed;
-  border: 1px solid #ffffff20;
-  border-radius: 3px;
-  white-space: nowrap;
-  padding: 6px 9px;
-  font-size: 12px;
-  color: #f5f4ed;
-}
-
-.dot:hover .dot-label,.dot:focus-visible .dot-label {
-  opacity: 1;
-  transform: none;
-}
-
 .bottom {
   position: fixed;
   bottom: 0;
@@ -416,10 +333,8 @@ a {
   right: 0;
   z-index: 20;
   padding: 18px var(--edge) max(22px,env(safe-area-inset-bottom));
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
-  gap: 20px;
   background: linear-gradient(0deg,#07080b80,transparent);
   pointer-events: none;
 }
@@ -437,60 +352,6 @@ a {
 
 .counter span {
   color: #ffffff80;
-}
-
-.progress {
-  height: 1px;
-  background: #ffffff24;
-  width: min(250px,23vw);
-  position: relative;
-}
-
-.progress i {
-  position: absolute;
-  inset: 0 auto 0 0;
-  background: var(--accent);
-  transition: width .35s ease;
-  width: 14.285%;
-}
-
-.control {
-  justify-self: end;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  pointer-events: auto;
-}
-
-.control button {
-  padding: 7px 12px;
-  background: #ffffff0b;
-  border: 1px solid #ffffff2b;
-  border-radius: 3px;
-  font: 12px var(--mono);
-  color: #e8e6e6;
-  min-width: 42px;
-  min-height: 36px;
-  transition: background .2s,border-color .2s;
-}
-
-.control button:hover {
-  background: #ffffff15;
-  border-color: var(--accent);
-}
-
-.control button:disabled {
-  opacity: .27;
-  cursor: default;
-}
-
-.control small {
-  font: 10px var(--mono);
-  color: #ffffff75;
-  letter-spacing: .09em;
-  margin-right: 5px;
-  text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .slide.active .content {
@@ -514,9 +375,6 @@ a {
   }
   .slide.active .content {
     animation: none;
-  }
-  .dot::before {
-    transition: none;
   }
 }
 
@@ -549,7 +407,7 @@ a {
   .title {
     font-size: clamp(48px,10.4vw,87px);
     max-width: 100%;
-    letter-spacing: -.07em;
+    letter-spacing: -.035em;
   }
   .title.compact {
     font-size: clamp(48px,9.7vw,82px);
@@ -572,34 +430,8 @@ a {
   .frame,.art-label {
     display: none;
   }
-  .dotnav {
-    right: 4px;
-    gap: 4px;
-  }
-  .dot {
-    width: 27px;
-    height: 24px;
-  }
   .bottom {
-    gap: 14px;
     padding-top: 10px;
-  }
-  .control small {
-    display: none;
-  }
-  .progress {
-    width: 23vw;
-  }
-  .brand {
-    font-size: 11px;
-    gap: 9px;
-  }
-  .logo {
-    width: 29px;
-    height: 29px;
-  }
-  .brand small {
-    font-size: 8px;
   }
 }
 
@@ -693,6 +525,27 @@ a {
   box-shadow: 0 14px 43px #03040aa8,0 0 0 1px #ffffff45;
 }
 
+.cover-link {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.cover-link .original-cover {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.cover-link:focus-visible {
+  outline: none;
+}
+
+.cover-link:focus-visible .original-cover {
+  outline: 2px solid var(--tone);
+  outline-offset: 6px;
+}
+
 .frame,.art-label {
   display: none;
 }
@@ -764,33 +617,4 @@ a {
   border-bottom: 5px solid transparent;
   border-left: 8px solid var(--tone);
   font-size: 0;
-}
-
-.bottom .control button {
-  background: #15151bbd;
-}
-
-.dotnav.dense {
-  gap: 2px;
-}
-
-.dotnav.dense .dot {
-  height: clamp(13px,2.7dvh,23px);
-  flex-shrink: 0;
-}
-
-.dotnav.dense .dot::before {
-  width: 5px;
-  height: 5px;
-}
-
-.dotnav.dense .dot.active::before {
-  width: 9px;
-  height: 9px;
-}
-
-@media(max-width:800px) {
-  .dotnav.dense .dot {
-    height: clamp(11px,2.35dvh,20px);
-  }
 }
